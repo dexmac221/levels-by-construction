@@ -1,0 +1,374 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,calc}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\hypersetup{pdfauthor={Gian Luca Bailo},pdftitle={Levels by Construction: Modules, Deadlines and Phase Composition in Glider Syntheses of Conway's Game of Life},pdfsubject={Licensed under CC BY 4.0}}
+\usepackage[nameinlink]{cleveref}
+
+\newtheorem{definition}{Definition}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\Phis}{\Phi}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\peff}{p^{\mathrm{eff}}}
+\definecolor{cA}{HTML}{257de0}
+\definecolor{cB}{HTML}{f47230}
+\definecolor{cC}{HTML}{00b894}
+
+\title{Levels by Construction:\\ Modules, Deadlines and Phase Composition\\ in Glider Syntheses of Conway's Game of Life}
+\author{Gian Luca Bailo}
+\date{December 2026 \quad--\quad preprint\\[2pt] \small Licensed under CC BY 4.0}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Glider syntheses in Conway's Game of Life build complex objects out of colliding gliders. Life engineers have long known that a glider aimed at a persistent intermediate can be delayed by any multiple of the intermediate's period without changing the result: a persistent intermediate lets the construction forget part of its own history. We turn this design rule into an \emph{analysis} tool that measures which part is forgotten, for how long, and where the forgetting fails, and we use it as an exact test bed for levels of organization. Given a synchronous (``all at once'') synthesis, an algorithm finds the minimal sets of gliders that settle, in isolation, into a periodic object that also appears in the reference run (\emph{modules}). It measures each module's \emph{deadline} by inserting its finished product at later and later times, and predicts the outcome of timing perturbations by composing simple congruences level by level. Only the perturbed modules are evolved, each in isolation; the full perturbed synthesis is never evolved to make a prediction.
+\begin{itemize}
+\item \emph{Gosper gun.} In the 10-glider synthesis the two block-forming pairs tolerate common delays of up to 60 and 65 generations, the six queen-bee gliders tolerate every joint delay tested, and the block deadlines shift exactly with the queen-bee delay. In the 8-glider synthesis the algorithm finds no module under its criterion, and none of 2,036 pair perturbations succeeds. On these development benchmarks the predictor makes 0 errors in 5,270 predictions.
+\item \emph{Period-2 intermediates} (16 three-glider recipes): the phase rule holds in all 14,118 cases, and every error sits at a deadline (0.3--0.7\%). On collision classes held out from development, the predictor with a construction-site check makes 29 errors in 10,587 cases.
+\item \emph{Chains of intermediates of periods 1, 2, 3, 15 and 30} (blocks, blinkers, pulsar, pentadecathlon, gun core): the tolerated delays form the lattice predicted by phase congruences between consecutive levels, with density $1/\prod p$, including the least-common-multiple structure seen by a glider that reads two oscillators. Five of 5,587 predictions disagree with the fixed-time outcome; in two of them the predicted product does form, but after the observation time.
+\end{itemize}
+The errors show where the abstraction ends. Near a deadline, two runs that are equivalent at the higher level can still differ, because a later glider crosses the region where the intermediate is still being built; inserting a finished product cannot see this. We also report a tolerance that no module explains: delaying one queen bee by exactly one gun period gives, from generation 58 on, the same run cell by cell, because two different transients merge.
+\end{abstract}
+
+\section{Introduction}
+
+When does a higher-level description of a system stop depending on the details of how its parts were assembled? The question runs through the study of emergence, from Simon's watchmakers~\citep{simon1962} to modern accounts of causal and computational closure~\citep{hoel2013,rosas2020,rosas2024}. It is hard to test in physical systems, where perturbations are noisy and outcomes are statistical. Conway's Game of Life is deterministic, local and exactly simulable. Its \emph{glider syntheses} are explicit construction processes: a few gliders collide, produce intermediate objects, and those objects are consumed to build the target~\citep{johnston2022,niemiec2010}.
+
+\paragraph{What is already known.} The Life community has codified a precise timing rule for \emph{slow salvos}. Once a reaction has settled into a stable or periodic intermediate, the next glider ``can safely be delayed by any even number of ticks, or technically by any multiple of the period of the current intermediate target''~\citep{wiki_singlechannel,wiki_slowsalvo,lexicon,greene2014}. Johnston and Greene state the same for pairs of gliders with blinker intermediates (Fig.~8.42 in~\citep{johnston2022}). They also note that incremental synthesis buys timing freedom (\S5.3 in~\citep{johnston2022}). Stationary objects that decouple timing were also exploited in other automata~\citep{adamatzky2010}. In the steady state, two oscillators that barely interact form an \emph{LCM oscillator}~\citep{wiki_lcm,brown2023}. We do not claim any of these facts. Our 16 recipes with period-2 intermediates are, in this respect, a replication.
+
+\paragraph{What we add.} The community uses persistence to \emph{design} constructions whose timing does not matter. We go the other way and \emph{analyse} a given synchronous synthesis.
+\begin{enumerate}
+\item An algorithm discovers modules and nested levels automatically. It measures deadlines by direct intervention on the module's product, and predicts single-run outcomes by composition (\cref{sec:setting}). A short proposition shows that, absent interference, the interventional deadline is exactly the right quantity.
+\item We quantify the slack of the classic 10-glider Gosper gun synthesis and contrast it with the 8-glider synthesis of the same gun: a hierarchical and a monolithic route to one object (\cref{sec:gun}).
+\item We test how tolerances compose along chains of levels: deadline float, phase congruences between consecutive levels, the $\lcm$/Chinese-remainder structure, and an observer constraint, with intermediates of periods up to 30 (\cref{sec:chains}).
+\item We characterise where the level description fails. One case is the finite-duration \emph{construction site} of an intermediate. The other is a tolerance that no module explains: a delay of exactly one gun period, absorbed because two different transients merge (\cref{sec:failures}).
+\end{enumerate}
+
+\section{Related work}
+\label{sec:related}
+
+\paragraph{Life engineering.} Slow salvos and single-channel construction rely on intermediates that settle before the next glider arrives. The literature therefore phrases the timing constraint as a \emph{minimum} spacing and a parity rule~\citep{wiki_slowsalvo,wiki_singlechannel,lexicon}. Two-glider collisions were classified by delay and parity as early as 1973 (Boyer et al., in~\citep{wiki_twoglider}). Three-glider syntheses of the pulsar and pentadecathlon are known~\citep{wiki_threeglider}. Johnston and Greene describe Fig.~5.4 as two block syntheses plus two queen-bee syntheses, and discuss the trade-off between few synchronized gliders and many free ones~\citep{johnston2022}. The 8-glider Gosper gun synthesis is described second-hand as combining two four-glider units~\citep{niemiec2010}. Signal loops impose divisibility constraints on sparker periods, and LCM oscillators combine periods~\citep{brown2023,wiki_lcm}. We found no published measurement of the timing tolerance of a specific multidirectional synthesis. We also found no tool that decomposes a synchronous synthesis into independently timable parts. Our searches were targeted, not exhaustive.
+
+\paragraph{Higher-level descriptions of cellular automata.} Computational mechanics describes 1D automata with domains, particles and interactions~\citep{hanson1997}. Particle-level models predicted the performance of evolved automata with relative errors of 0--7.6\%~\citep{hordijk1998}. They assumed instantaneous interactions and replaced phase dependence by a random choice; the authors suggested ``taking particle phases into account'' as a remedy. The number of interaction products is bounded by the particles' phase classes~\citep{hordijk2001}. Exact coarse-grainings of elementary automata commute with the dynamics for all times~\citep{israeli2004,israeli2006}. Our modules are instead object-based and valid on a time window.
+
+\paragraph{Emergence, closure and finite-time levels.} Causal emergence~\citep{hoel2013} and information-theoretic closure~\citep{rosas2020,rosas2024} formalise when a macro-level is self-contained. Levels defined on finite horizons appear as finite-time coherent sets~\citep{froyland2010}, as closure-based level identification~\citep{pfante2014}, and in temporal coarse-graining~\citep{saito2026}. The criteria of dynamical hierarchies remain debated~\citep{rasmussen2001}.
+
+\paragraph{Asymptotic phase and radiation.} How a perturbed coherent structure relaxes is a classical question for continuous systems. A perturbed stable limit cycle returns to the cycle with an asymptotic phase shift, read off its isochrons~\citep{guckenheimer1975}. A perturbed solitary wave converges to a nearby, shifted solitary wave, and the remainder leaves as dispersive radiation~\citep{pego1994,soffer1999}. For travelling waves and other relative equilibria, perturbations along the symmetry group are neutral and only shift the solution, while transverse ones decay~\citep{sandstede2002,beyn2004}. In the reversible Rule~54 automaton, colliding particles are only shifted~\citep{buca2021}. Perturbation studies of Life change cells rather than timing. Beer enumerated perturbations of a single glider~\citep{beer2014}. Vidunas and Vaicekauskas treated random cell flips as a Markov process on stabilised patterns~\citep{vidunas2025}. We found no study of how a Life construction relaxes after a timing perturbation.
+
+\paragraph{Timing in other substrates.} Collision-based logic requires exact timing~\citep{fredkin1982}. Delay-insensitive automata make Life robust to update order~\citep{lee2004}, whereas ordinary Life is fragile to asynchrony~\citep{blok1999}. Elements that hold state decouple timing, as in slack elasticity~\citep{manohar1998}. The deadline is the latest start of the critical-path method~\citep{kelley1961}.
+
+\section{Setting and the level predictor}
+\label{sec:setting}
+
+\paragraph{Life.} A configuration is a finite set $x\subset\mathbb{Z}^2$ of live cells, and $\Phi$ is one generation of B3/S23:
+\begin{equation}
+c\in\Phi(x)\iff \bigl|N(c)\cap x\bigr| = 3\ \ \lor\ \ \bigl(c\in x \land |N(c)\cap x| = 2\bigr),
+\end{equation}
+with $N(c)$ the Moore neighbourhood. A synthesis is a set of gliders $G=\{g_1,\dots,g_n\}$ with reference run $x(t)=\Phi^t(\bigcup_i g_i)$. Simulations use a $192\times192$ bounded board, verified against an independent dense implementation.
+
+\paragraph{Timing perturbations.} A glider $g$ with displacement $v\in\{\pm1\}^2$ per period 4 is moved along its own free trajectory by
+\begin{equation}
+S_d(g) = \Phi^{\,d \bmod 4}(g) + \lfloor d/4\rfloor\, v ,
+\end{equation}
+so $S_d(g)$ is where the free glider would be at time $d$. A delay is $d<0$, and we write $r=-d\ge 0$. A perturbation is a vector $r\in\mathbb{Z}^n$. Configurations with overlapping cells are excluded.
+
+\paragraph{Outcomes.} For the gun we require the canonical period-30 core in its known place for $\ge 91$ consecutive generations up to the end of the run. For the other recipes we compare, at an observation time $t_{\rm obs}$, the configuration without isolated gliders inside a window $W$ (operator $\rho_W$):
+\begin{equation}
+\mathcal{O}(x') = \bigl[\rho_W(\Phi^{t_{\rm obs}}x') = \rho_W(x(t_{\rm obs}))\bigr].
+\end{equation}
+\paragraph{Observer conventions.} A global delay $\Delta$ of all gliders turns the reference into $x(t-\Delta)$, so whether it changes the outcome depends on the observer. The gun criterion accepts any phase of the core, so a global shift is invisible to it as long as the core still runs long enough before the end of the run. The fixed-time criterion~(3) keeps the observer's clock fixed. A global shift is then invisible only if the final product has formed by $t_{\rm obs}-\Delta$ and $\Delta$ is a multiple of the final product's period $p_0$, strictly its period as seen through $\rho_W$, since a window can make distinct physical phases indistinguishable. For a still life $p_0=1$; for a period-2 product only even shifts are invisible (\cref{fig:crt}). We never move the observer's clock together with the gliders. The two window artefacts of \cref{tab:summary} are cases in which the final product forms after $t_{\rm obs}$.
+
+\paragraph{Modules and levels.}
+\begin{definition}[Leaf module]
+A minimal $M\subseteq\{1..n\}$ with $|M|\le 4$ such that $g_M=\bigcup_{i\in M}g_i$ becomes periodic in isolation, $\Phi^{\tau_M+p_M}(g_M)=\Phi^{\tau_M}(g_M)$ with $\tau_M$ minimal and no escaping gliders, and whose product $\pi_M=\Phi^{\tau_M}(g_M)$ appears in the reference run: $\pi_M\subseteq x(\tau_M)$.
+\end{definition}
+\begin{definition}[Higher module]
+One or two unused modules (the \emph{children}) plus a minimal set $E_M$ of free gliders (the \emph{extras}). The residue without escaping gliders of their joint isolated evolution becomes periodic at some $\tau_M>\max\tau_c$, with a product $\pi_M\subseteq x(\tau_M)$ that differs from the evolved products of the children.
+\end{definition}
+\begin{definition}[Deadline and effective period]
+Let $g_{\bar M}$ be the gliders outside $M$. A module's \emph{deadline} is the last insertion time that still works:
+\begin{equation}
+\begin{aligned}
+D_M=\max\bigl\{T\ge\tau_M:\ &\mathcal{O}\bigl(\Phi^{T'}g_{\bar M}\cup\Phi^{T'-\tau_M}\pi_M,\ \text{evolved from }T'\bigr)=1\\
+&\text{for every insertion time }T'\in[\tau_M,T]\bigr\}.
+\end{aligned}
+\end{equation}
+Its \emph{effective period} $\peff_M$ is the smallest divisor $q$ of $p_M$ such that the outcome stays 1 when the product is inserted at any time $T\in[\tau_M,D_M]$ in any phase of the class $T-\tau_M+q\mathbb{Z}$.
+\end{definition}
+Deadlines and effective periods are measured on the reference run only, by interventions on the module's product. No timing perturbation is ever simulated for this purpose. The implementation tests a single shift, phase $q$ at time $\tau_M$. In every experiment reported here this agrees with the definition. Every module has $\peff_M=p_M$, for which the condition reduces to the definition of $D_M$, except the gun core under the gun criterion, whose outcome accepts every phase by construction.
+
+\paragraph{Prediction by composition.} The predictor visits modules bottom-up.
+\begin{itemize}
+\item \emph{Leaf.} The perturbed gliders $S_{-r_i}(g_i)$, $i\in M$, are simulated \emph{alone}. If they re-form the same object at the same place, at time $t'_M$ and phase $\varphi$ ($\Phi^{t'_M}g'_M=\Phi^{\varphi}\pi_M$), the module receives the lag $\delta_M=(t'_M-\tau_M-\varphi)\bmod p_M$. Otherwise the prediction is failure.
+\item \emph{Higher module.} All extras must share one delay $\Delta_M$, because moving gliders cannot absorb relative delays. Each child $c$ must satisfy
+\begin{equation}
+\delta_c\equiv\Delta_M \pmod{\peff_c},\qquad t'_c\le D_c+\Delta_M+\mu .
+\label{eq:compose}
+\end{equation}
+The module is then formed at $t'_M=\tau_M+\Delta_M$ with lag $\delta_M=\Delta_M\bmod p_M$.
+\item \emph{Roots.} Gliders outside every module cannot be delayed. A root must have $\delta\equiv0\pmod{\peff}$, plus $t'\le D+\mu$ when it has consumers.
+\end{itemize}
+The only free parameter, $\mu=2$, was calibrated on the 10-glider synthesis and frozen for every later recipe. Variants v2 and v3 add a \emph{construction-site} check, applied until the product is complete. In v2 the perturbed module must keep a distance $\ge3$ from the rest; in v3 module and rest must not interact. All predictions were written to file before the perturbed runs were simulated.
+
+\begin{proposition}[Phase quotient]\label{prop:quotient}
+Let the gliders of $M$ be perturbed so that, in isolation, they complete the product at time $t'_M$ in phase $\varphi$, i.e.\ $\Phi^{t'_M}g'_M=\Phi^{\varphi}\pi_M$ with lag $\delta_M=(t'_M-\tau_M-\varphi)\bmod p_M$. Let all other gliders be delayed by a common $\Delta$, and set $T=t'_M-\Delta$. Assume that before $t'_M$ the perturbed module does not interact with the rest, and that the delayed rest, run for $\Delta$ generations, becomes the reference rest: the gliders moved back along their paths do not interact during the extra approach. Then the perturbed run from time $t'_M$ on is the time-$\Delta$ translate of an insertion experiment at time $T$: the reference rest at time $T$, plus the product in phase $\varphi\equiv T-\tau_M+(\Delta-\delta_M)\pmod{p_M}$. The reference phase is $T-\tau_M$. Hence, if $\tau_M\le T\le D_M$ and $\delta_M\equiv\Delta \pmod{p_M}$, the perturbed run is the time-$\Delta$ translate of a run with outcome 1. The same holds with $p_M$ replaced by $\peff_M$.
+\end{proposition}
+\begin{proof}
+Without interaction the two parts evolve independently. By the second assumption, the rest at time $t'_M$ equals the reference rest at $t'_M-\Delta$, and the module equals its product at the stated phase. By determinism and locality the subsequent evolution is the time-shifted insertion experiment. If $\delta_M\equiv\Delta\pmod{p_M}$ the inserted phase is the reference phase, and the insertion experiment has outcome 1 by the definition of $D_M$. If $\delta_M\equiv\Delta\pmod{\peff_M}$ only, the inserted phase lies in the class of Definition~3, and the outcome is 1 by the definition of $\peff_M$.
+\end{proof}
+Whether the translate itself has outcome 1 is a question about the observer (\cref{sec:setting}). The predictor passes the remaining shift $\Delta$ up to the next level. At the root, the condition $\delta\equiv0\pmod{\peff}$, with $\peff$ measured under the fixed observer, enforces the constraint $\Delta\equiv0\pmod{p_0}$. The predictor also accepts $T<\tau_M$, a module completed early relative to the rest. This case lies outside the proposition and is tested empirically, for instance by the 80 joint queen-bee delays of \cref{sec:gun}. So does the band $D_M<T\le D_M+\mu$ admitted by the margin $\mu$ introduced below. The proposition is close to the slow-salvo rule. Its empirical content lies in its hypotheses: whether automatically discovered modules really are dynamically isolated, and how long their products take to complete. The margin $\mu$ absorbs the fact that isolated periodicity slightly overestimates completion, because a nearly formed product often already acts like the finished one.
+
+\begin{corollary}[Tolerance lattice]\label{cor:lattice}
+Consider a consumer $C$ reading two independent oscillators with effective periods $p_1,p_2$ in the sense of Definition~3, produced by gliders delayed by $r_1,r_2$, with a final product observed with period $p_0$. Assume that the consumer accepts exactly the stated phase classes, that these constraints compose independently, and that deadlines and the observation horizon are satisfied. Then the successful delays form the lattice
+\begin{equation}
+\Lambda=\{(r_1,r_2,r_C):\ r_C\equiv r_1\ (p_1),\ r_C\equiv r_2\ (p_2),\ r_C\equiv 0\ (p_0)\}.
+\end{equation}
+The map $(r_1,r_2,r_C)\mapsto(r_C-r_1,\,r_C-r_2,\,r_C)\in\mathbb{Z}_{p_1}\times\mathbb{Z}_{p_2}\times\mathbb{Z}_{p_0}$ is onto with kernel $\Lambda$, so $\Lambda$ has density $1/(p_1p_2p_0)$. With the producers fixed, the consumer alone tolerates exactly the multiples of $\lcm(p_1,p_2,p_0)$.
+\end{corollary}
+Without the first assumption, \cref{prop:quotient} gives only one inclusion: every point of $\Lambda$ succeeds. Definition~3 guarantees that one class of phases works, not that every other phase fails; with physical period 4 and accepted phases $\{0,1\}$, for example, $\peff=4$ although phase 1 also succeeds. That the successes coincide with $\Lambda$ in the chains of \cref{sec:chains} is an experimental result for the recipes examined.
+
+\section{The Gosper gun: a hierarchical and a monolithic route}
+\label{sec:gun}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig/fig1_anatomy.pdf}
+\caption{The 10-glider synthesis (Fig.~5.4 of~\citep{johnston2022}, top) and the 8-glider synthesis (bottom) of the Gosper gun. A cell is coloured when the reference run coincides there with the isolated evolution of exactly one group; dark cells are interacting matter. In the 10-glider synthesis the two block pairs finish at $t=4$ and then simply wait. In the 8-glider synthesis each four-glider unit builds its block \emph{together} with half of the gun, so there is nothing to wait for.}
+\label{fig:anatomy}
+\end{figure}
+
+\paragraph{Discovered structure.} On the 10-glider synthesis the algorithm finds two leaf modules: gliders $\{0,1\}$ and $\{8,9\}$, which form the gun's two catalytic blocks at $\tau=4$ with deadlines $D=62$ and $67$. It also finds one higher module: the residue of all ten gliders, the two blocks plus the six queen-bee gliders, becomes periodic with $p=30$ at $\tau=50$ (\cref{fig:anatomy,fig:hierarchy}). On the 8-glider synthesis it finds no module under its criterion (leaves of at most four gliders, periodic in isolation). The two blocks do appear, at $t=19$ and $t=24$, but each is produced by four gliders together with 17 other cells, i.e.\ with half of the gun; the gun starts at $t=37$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig/fig2_windows.pdf}
+\caption{(a) Common delays of each block pair (blue) and insertion of the finished block at time $\tau+r$ (green). The delay window exceeds the insertion window by exactly $\mu=2$; dashed lines mark the frozen prediction $D-\tau+\mu$. (b) Relative offsets between the two sub-assemblies that still yield the gun. The 10-glider synthesis also tolerates every joint delay of its six queen-bee gliders relative to the blocks (80/80 tested; see \cref{fig:float}).}
+\label{fig:windows}
+\end{figure}
+
+\paragraph{Slack.} The block pairs tolerate common delays $r\le60$ and $r\le65$; they need to be ready only shortly before a queen bee reaches them. Unequal delays inside a pair fail with one exception: a relative offset of exactly 20 generations, with glider 1 later than glider 0, or glider 8 later than glider 9. The two gliders then meet in a different collision~\citep{wiki_twoglider} that builds the same block in the same place; we checked all offsets up to 80. On every test of the two syntheses the predictor is exact (\cref{tab:summary}). The tests are 168 deep common delays and all 3,066 states of an earlier frozen-rule experiment on the 10-glider synthesis, and 2,036 pair perturbations of the 8-glider synthesis, none of which succeeds. These are development benchmarks rather than held-out tests: $\mu$ was calibrated on the first, and the second had been studied before with a hand-made rule. The earlier experiment had used a hand-made time-zero rule (``pair $(0,1)$ or $(8,9)$, equal negative delays''). That rule missed one success: gliders 1 and 8 delayed by 20, the offset-20 exception in both pairs at once. The level predictor gets it, because each perturbed pair, simulated alone, re-forms its own block at $t=14$, well before its deadline.
+
+\paragraph{Hora and Tempus.} The six queen-bee gliders can be delayed jointly by any amount tested (1--80) relative to the blocks. In the 8-glider synthesis no sub-assembly could be moved in our tests: the only relative offset of its two four-glider units that works is 0 (\cref{fig:windows}b). The two recipes build the same object through the same intermediates, and their difference is exactly Simon's~\citep{simon1962}. Stable sub-assemblies that finish early make the construction tolerant. The shortest recipe has every step on the critical path~\citep{kelley1961}.
+
+\section{Period-2 intermediates and the construction site}
+\label{sec:p2}
+
+To test the rule away from the gun, we searched deterministically for three-glider recipes. Two gliders $A,B$ form a period-2 object with no escaping gliders: a blinker, or 10-, 12- or 18-cell p2 constellations. A third glider $C$ turns it into a still life, and the outcome depends on the object's phase, which is checked by inserting it out of phase. We kept 16 recipes in 8 collision classes, distinct up to space-time translation, rotation and reflection.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig/fig4_checkerboards.pdf}
+\caption{Outcomes for common producer delays $r_{AB}$ against consumer delays $r_C$ in three recipes with different p2 intermediates. The checkerboard is the phase rule $r_C\equiv r_{AB}\pmod 2$. The diagonal cut is the deadline $r_{AB}-r_C\lesssim D-\tau$. Crosses: errors of the predictor without construction-site check (v1); circles: with the geometric check (v2).}
+\label{fig:checker}
+\end{figure}
+
+\paragraph{The phase rule is exact; deadlines are not.} Across 14,118 cases, none of the 5,492 cases with odd relative delay succeeds. The families that test only phase have no errors: consumer alone (832 cases), unequal $A,B$ (2,496) and global shifts (640). As expected from \cref{prop:quotient} and the Life literature, the phase rule is not where the information lies. All errors fall on the deadline boundary (\cref{fig:checker}): 98 for v1, 48 for v2 and 44 for v3, i.e.\ 0.3--0.7\%. On collision classes not used during development, v2 makes 11 false positives and 18 false negatives in 10,587 cases.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.72\textwidth]{fig/fig5_construction_site.pdf}
+\caption{The construction site. All cells ever occupied by the $A+B$ reaction before the blinker is complete (light blue) cover a far larger area than the blinker. On time (a), the consumer crosses this area after the blinker is finished. Delayed by 18 (b), it hits the reaction while it is still running. The interventional deadline (insertion of a finished blinker) cannot see this.}
+\label{fig:site}
+\end{figure}
+
+\paragraph{Finite-duration transitions.} The cause of the v1 errors is geometric (\cref{fig:site}). While an intermediate forms, its constituents occupy a region much larger than the product. A consumer that crosses this region after the product is complete in the reference run may hit the reaction in a delayed run. The insertion experiment, which installs a finished product, is blind to this. The construction-site checks remove these false positives but add false negatives, because some interactions during formation are harmless: in the Gosper gun, a deeply delayed block pair touches the arriving queen bee, yet its half-formed reaction already acts as a block. The level description is therefore valid only outside a formation window. This is the counterpart of the instantaneous-interaction assumption of particle models~\citep{hordijk1998} and of finite-time notions of closure~\citep{froyland2010,pfante2014}.
+
+\section{Chains of levels}
+\label{sec:chains}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,
+  g/.style={draw=black!40, rounded corners=2pt, fill=black!4, font=\footnotesize, inner sep=3pt, minimum height=6mm},
+  m/.style={draw=cA, very thick, rounded corners=3pt, fill=cA!7, font=\footnotesize, align=center, inner sep=3pt},
+  a/.style={-{Stealth[length=2mm]}, black!55},
+  lab/.style={font=\scriptsize, text=black!75, align=center}]
+\node[g] (g01) at (0,0) {$g_0,g_1$};
+\node[g] (q1) at (3.2,0) {\textcolor{cB}{$g_2,g_3,g_4$}};
+\node[g] (q2) at (6.4,0) {\textcolor{cC}{$g_5,g_6,g_7$}};
+\node[g] (g89) at (9.6,0) {$g_8,g_9$};
+\node[g] (E) at (12.4,0) {$E$};
+\node[m] (b1) at (0,1.9) {block\\ $p=1,\ \tau=4,\ D=62$};
+\node[m] (b2) at (9.6,1.9) {block\\ $p=1,\ \tau=4,\ D=67$};
+\node[m] (gun) at (4.8,4.0) {gun core\\ $p=30,\ \peff=30,\ \tau=50,\ D=110$};
+\node[m] (fin) at (9.6,5.9) {final product\\ $p=2,\ \tau=343$};
+\draw[a] (g01) -- (b1);
+\draw[a] (g89) -- (b2);
+\draw[a] (b1.north) -- node[lab, above left=-1pt and 0pt, pos=0.45] {$t'_b\le D_b+\Delta_q+\mu$} (gun.south west);
+\draw[a] (b2.north) -- node[lab, above right=-1pt and 0pt, pos=0.45] {$t'_b\le D_b+\Delta_q+\mu$} (gun.south east);
+\draw[a] (q1) -- (gun.south -| q1);
+\draw[a] (q2) -- (gun.south -| q2);
+\node[lab, fill=white, inner sep=1pt] at (4.8,1.55) {six extras share one delay $\Delta_q$};
+\draw[a] (gun.north) |- node[lab, pos=0.25, left=2pt] {$r_E\equiv\Delta_q\ (\mathrm{mod}\ 30)$} (fin.west);
+\draw[a] (E) |- (fin.east);
+\end{tikzpicture}
+\caption{The automatically discovered hierarchy of the 10-glider synthesis extended by a consumer glider $E$, with the constraints that the predictor composes. Block deadlines float with the queen-bee delay $\Delta_q$; the consumer reads the gun core modulo 30; the blocks, two levels below, do not enter the phase condition.}
+\label{fig:hierarchy}
+\end{figure}
+
+\paragraph{Deadline float.} The composition rule~\eqref{eq:compose} predicts that a block's deadline moves with the delay of its parent's extras. A block can be built later if the queen bees are built later. This is the backward pass of the critical-path method~\citep{kelley1961}, and it holds exactly: 118 combinations of block and queen-bee delays, 0 errors (\cref{fig:float}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig/fig7_deadline_float.pdf}
+\caption{Deadline float in the Gosper gun synthesis. The latest workable delay of each block pair grows one-for-one with the joint delay $r_q$ of the six queen-bee gliders (dashed: prediction). No case contradicts the prediction.}
+\label{fig:float}
+\end{figure}
+
+\paragraph{A period-30 level.} We added a consumer glider $E$, chosen by a deterministic search with criteria fixed in advance, that hits the running gun and leaves a period-2 product. The predictor then sees three levels (\cref{fig:hierarchy}). The gun core has full effective period 30, i.e.\ no phase symmetry, and deadline $D=110$ with respect to $E$.
+\begin{itemize}
+\item $E$ alone succeeds only at delays 30 and 60, and the whole gun against $E$ likewise (\cref{fig:combs}).
+\item Over 65 queen-bee $\times$ $E$ combinations, success requires exactly $r_E\equiv\Delta_q\pmod{30}$, whatever the blocks do; 0 errors.
+\item Three-level combinations (block $\times$ queen bees $\times$ $E$): 0 errors.
+\end{itemize}
+This part has no prediction errors and one window artefact: $E$ delayed by 90. Its product forms at $t=433$, after the observation time $t=420$, and it coincides with the reference from $t=450$ on.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig/fig8_combs.pdf}
+\caption{Tolerance combs. A consumer delayed alone succeeds exactly at multiples of the period it reads: 30 for the gun core, $\lcm(2,3)=6$ when it reads a blinker and a p3 oscillator, $\lcm(2,15)=30$ for a blinker and a p15 oscillator. The two crosses are window artefacts: predicted successes whose product forms after the fixed observation time and matches the reference later. White gaps: excluded overlapping placements.}
+\label{fig:combs}
+\end{figure}
+
+\paragraph{Reading two oscillators.} With the same search, extended to three-glider collisions, we found clean three-glider syntheses of a period-3 oscillator (the pulsar) and of a period-15 one (the pentadecathlon; \cref{fig:syntheses}); such syntheses are known~\citep{wiki_threeglider}. We placed each next to a blinker made by two gliders, and searched for a consumer $C$ whose outcome depends on the phases of both. The discovered structure has two leaves and one root, with full effective periods (2, 3) and (2, 15).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.8\textwidth]{fig/fig11_syntheses.pdf}
+\caption{Three-glider syntheses found by our search: a pulsar (period 3, top) and a pentadecathlon (period 15, bottom), shown at $t=0$ and in three phases after formation.}
+\label{fig:syntheses}
+\end{figure}
+
+\Cref{cor:lattice} predicts the tolerated delays.
+\begin{itemize}
+\item \emph{Blinker + p3.} The consumer alone succeeds at multiples of 6 only. The final product oscillates with period 2 and is observed at a fixed time, so $p_0=2$ and odd consumer delays are excluded. This excludes all odd blinker delays as well, a third constraint correctly predicted for 22 cases that satisfy the two-oscillator congruences. The density is $1/(2\cdot3\cdot2)=1/12$. The grid of 284 non-global combinations contains exactly the predicted 22 successes, all observed (\cref{fig:crt}).
+\item \emph{Blinker + p15.} The final product is a still life ($p_0=1$), so the density is $1/30$: 140 predicted and 140 observed successes in 4,316 combinations, with 0 errors.
+\end{itemize}
+Over both experiments there is 1 prediction error in 5,104 cases, a p3 delay exactly at its deadline, and one window artefact, a consumer delay whose product forms after the observation time.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\textwidth]{fig/fig9_crt.pdf}
+\caption{Chinese-remainder structure. For each pair of producer delays, the consumer delays $r_C\in[0,11]$ that succeed. Each column of even $r_2$ cycles through the classes $r_C\equiv r_3 \pmod 3$; odd $r_2$ never succeeds, because the final period-2 product must also be in phase at the observation time.}
+\label{fig:crt}
+\end{figure}
+
+\section{A tolerance no module explains}
+\label{sec:failures}
+
+Two predictions failed in the chain experiment, for a reason the composition rule cannot express. The two queen-bee triples, $\{2,3,4\}$ and $\{5,6,7\}$, are lumped by the predictor into the extras of the gun module, so any relative offset between them is predicted to fail. Scanning offsets from $-60$ to $60$, the gun forms only for offsets 0 and $+30$, with the first triple late (\cref{fig:windows}b). A queen bee with its block is not periodic in isolation, neither globally nor in a window around the block, so the predictor has no module to which it could attribute the tolerance. \Cref{fig:catchup} compares the run with the first triple delayed by 30, $x'$, with the reference $x$.
+\begin{itemize}
+\item The difference stays around the first queen bee and its block. It comes within two cells of the second half of the gun only for $t=32$--$38$.
+\item The difference does not travel or grow. It peaks at 45 cells at $t=13$, falls to between 6 and 12 cells for $t=50$--$55$, then to 3 cells at $t=56$ and 2 at $t=57$, and vanishes at $t=58$.
+\item From then on the delayed run equals the reference, cell by cell:
+\begin{equation}
+x'(t)=x(t),\qquad t\ge 58 .
+\end{equation}
+\end{itemize}
+Because the two configurations coincide at $t=58$, determinism makes the identity hold for every later time on the unbounded plane. We checked it on the $192\times192$ board up to $t=400$, and up to $t=1000$ on a $1592\times1592$ board where nothing reaches the boundary; the simulations only rule out boundary effects.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig/fig10_catchup.pdf}
+\caption{Delaying the first queen bee (gliders 2, 3, 4) by one gun period. (a) Number of cells in which the delayed run differs from the reference. (b) The difference, near the first queen bee and its block. The two transients are different, yet they merge: from $t=58$ on the delayed run equals the reference cell by cell.}
+\label{fig:catchup}
+\end{figure}
+
+This tolerance is real, but it is not the phase quotient of \cref{prop:quotient}.
+\begin{itemize}
+\item Apart from the reference offset 0, $+30$ is the only offset in the tested interval $[-60,60]$ that works; $-30$ and $+60$ fail, so there is no lattice.
+\item Before $t=58$ the two runs are not time translates of each other. Two distinct global states, $x(57)$ and $x'(57)$, differ in two cells and have the same successor. Exact same-time coalescence of distinct global states is impossible under reversible dynamics; Life is irreversible. Nothing is emitted: from generation 58 onward, the complete Life configuration contains no information that distinguishes the reference preparation from this 30-generation delay.
+\item The phase still matters: the one nonzero offset that works equals the gun's period. Yet the delayed part, the queen bee with its block, is not periodic in isolation, and the reference shows no 30-generation recurrence near it before the gun core runs ($t\ge64$).
+\end{itemize}
+A higher level can therefore absorb a lower-level perturbation in two ways. By \emph{symmetry}, a persistent object forgets its formation time modulo its period and tolerates a whole arithmetic progression of delays. By \emph{merging}, two different transients converge exactly, for isolated offsets only, through interactions that exist only in context. We observed neither mechanism in the tested perturbations of the 8-glider synthesis. The eventual-equivalence criterion proposed in \cref{sec:discussion} would detect the second kind. That different histories can reach the same configuration is elementary in Life (a lone cell and an empty board both lead to an empty board). Targeted searches found no description of this 30-generation timing tolerance and exact coalescence in the 10-glider Gosper synthesis. We report it as an observation from a single instance.
+
+\section{Discussion}
+\label{sec:discussion}
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrl@{}}
+\toprule
+Test & status & cases & errors (v1) & window & notes \\
+\midrule
+10-glider: block-pair delays & calibration & 168 & 0 & 0 & --\\
+10-glider: frozen-rule test & benchmark & 3,066 & 0 & 0 & --\\
+8-glider: pair perturbations & benchmark & 2,036 & 0 & 0 & no success\\
+p2: 2 classes seen for v2 (4 recipes) & held out (v1) & 3,531 & 44 & 0 & deadline; v2: 19\\
+p2: 6 other classes (12 recipes) & held out & 10,587 & 54 & 0 & deadline; v2: 29\\
+Chain blocks $\to$ gun $\to E$ & held out & 483 & 2 & 1 & transients merge\\
+Blinker + p3 read by $C$ & held out & 488 & 1 & 0 & deadline\\
+Blinker + p15 read by $C$ & held out & 4,616 & 0 & 1 & --\\
+\bottomrule
+\end{tabular}
+\caption{Predictions written before simulation, against full simulation. \emph{Errors} are wrong predictions of the level predictor (v1, margin frozen on the first row). \emph{Window} counts predicted successes that the fixed observation time scored as failures: their product forms after $t_{\mathrm{obs}}$ and coincides with the reference later. They are artefacts of the evaluation protocol, not of the predictor; we list them because the protocol was fixed in advance. The construction-site check v2 was designed on the first two p2 classes; v3 was introduced after all recipes had been seen and is reported in the text as a diagnostic only.}
+\label{tab:summary}
+\end{table}
+
+\paragraph{What is new and what is not.} The congruence ``delay by a multiple of the intermediate's period'' is Life folklore made explicit in the slow-salvo literature~\citep{wiki_slowsalvo,wiki_singlechannel,johnston2022}. The least common multiple of interacting periods is familiar from LCM oscillators~\citep{wiki_lcm}. Our contribution is the analysis direction and what it measures:
+\begin{itemize}
+\item automatic discovery of modules and nested levels in a synchronous synthesis;
+\item deadlines measured by intervention and justified by \cref{prop:quotient};
+\item exact single-run predictions composed across levels, including deadline float and the observer constraint;
+\item measured slack windows of a classic synthesis, and a matched pair of recipes for the same object;
+\item a characterisation of the failures: the construction site, and a tolerance produced by merging transients that no periodic module explains.
+\end{itemize}
+To our knowledge, none of these appears in the sources we checked. Our novelty claims rest on targeted searches of the community wiki, lexicon, the 2022 monograph, blogs, forum threads and the academic literature, and on an independent cross-check.
+
+\paragraph{Levels as windowed quotients.} In this setting a level is a quotient of time: a persistent object identifies all formation times that differ by its effective period. The quotient is valid only on a window, from the completion of the product to its consumption. Before completion the constituents must still be described individually; after consumption the object no longer exists. This finite-window validity is absent from closure notions that require commutation at all times~\citep{israeli2006}, and fits finite-horizon notions~\citep{froyland2010,pfante2014}. The density formula of \cref{cor:lattice} also qualifies the Hora/Tempus story. A period-30 intermediate absorbs only 1/30 of uniformly random delays, but all delays that are multiples of 30. The advantage of hierarchy depends on the spectrum of the perturbations, not only on the presence of stable parts~\citep{simon1962}.
+
+\paragraph{Limitations.}
+\begin{itemize}
+\item All results are deterministic and concern specific recipes, some found by our own searches with fixed criteria; they are not samples from a natural population.
+\item The margin $\mu$ was calibrated on the 10-glider synthesis; the construction-site variants were introduced after seeing errors; v3 has no out-of-sample evaluation.
+\item The module criterion requires periodicity in isolation and misses intermediates, such as a queen bee with one block, that are not periodic.
+\item Several outcomes are evaluated at a fixed observation time, which produces the two window artefacts of \cref{tab:summary}. An adaptive criterion, running each case until the product forms or the configuration stabilises, would remove them.
+\end{itemize}
+
+\paragraph{Outlook.} Three directions follow:
+\begin{itemize}
+\item an out-of-sample test on the incremental 12-glider Gosper gun synthesis (Fig.~5.6 in~\citep{johnston2022});
+\item populations of random recipes, to relate the number and slack of modules to robustness;
+\item finite-window closure diagnostics applied directly to Life intermediates.
+\end{itemize}
+Two refinements of the predictor itself are natural.
+\begin{itemize}
+\item \emph{Removing the margin.} The margin $\mu=2$ is the only ad hoc parameter. It encodes the fact that an almost-formed product often already acts on its consumer as the finished one does. A parameter-free alternative is to call a product complete when it is functionally equivalent to the finished product inside the consumer's interaction neighbourhood. In practice, the deadline would be measured by inserting the partially formed configuration instead of the finished product.
+\item \emph{Relaxing the module criterion.} Periodicity in isolation misses functional but non-periodic parts, such as a queen bee with one block. Windowed periodicity does not help: we found no window in which that pair is periodic (\cref{sec:failures}). A natural relaxation is \emph{eventual equivalence}: two configurations are equivalent if, after a finite time, they coincide up to a time shift and escaping gliders. With this criterion the first queen bee delayed by one period would be equivalent to the undelayed one, and the merge of \cref{sec:failures} would be detected as absorption within one equivalence class.
+\end{itemize}
+
+\section*{Code, data and patterns}
+All simulations, predictions, protocols and figures are reproducible with the accompanying archive. The scripts and the files they write are:
+\begin{itemize}
+\item \texttt{livelli.py}, \texttt{gerarchia.py}: the level predictor;
+\item \texttt{moduli.py}, \texttt{oscillatore.py}, \texttt{catena.py}, \texttt{scala\_periodi.py}, \texttt{finestra.py}: the experiments;
+\item \texttt{cerca\_tre\_glider.py}: the three-glider search;
+\item \texttt{paper/figure.py}: the figures;
+\item \texttt{*\_risultati*.csv}: the results;
+\item \texttt{previsioni\_*.csv}, \texttt{protocollo\_*.txt}: the predictions and protocols written before simulation.
+\end{itemize}
+The directory \texttt{paper/rle} contains the key patterns in RLE format for Golly. Among them: the 10- and 8-glider syntheses, the 10-glider synthesis with block pair $(0,1)$ delayed by 60 (still a gun), the synthesis with the first queen bee delayed by one gun period (identical to the undelayed run from generation 58), the three-level chain with consumer $E$, and the two-oscillator recipes. The archive is deposited on Zenodo together with this preprint; its DOI is given on the record page. Text, figures, code, data and patterns are released under the Creative Commons Attribution 4.0 International licence (CC BY 4.0).
+
+\section*{Use of AI tools}
+The first experiments and the earlier technical note on the Gosper gun synthesis were developed with the assistance of ChatGPT/Codex (OpenAI). The level predictor, the later experiments, the literature review, the figures and the drafting of this paper were carried out with the assistance of Claude (Anthropic). Gemini (Google) was used for an independent literature search, and Gemini and ChatGPT reviewed the manuscript; ChatGPT also reproduced the merge of \cref{sec:failures} with an independent implementation. The author defined the research question, directed the work, reviewed the results and takes responsibility for the content.
+
+\section*{Acknowledgements}
+We thank the Game of Life community, whose wiki, lexicon and monograph made it possible to separate what is known from what is new. The RLE of the 10- and 8-glider syntheses was taken from public pattern collections.
+
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
+
+\end{document}

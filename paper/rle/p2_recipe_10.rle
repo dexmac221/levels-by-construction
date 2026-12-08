@@ -1,0 +1,4 @@
+#N p2_recipe_10
+#C Two gliders make a p2 intermediate; the third consumes it.
+x = 31, y = 32, rule = B3/S23
+30bo$28b2o$29b2o$$$$$$$$$$$$$$$$$$$$$$$$$6bo$5bo$bo3b3o$2bo$3o!

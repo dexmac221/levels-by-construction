@@ -1,0 +1,262 @@
+\begin{thebibliography}{37}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Simon(1962)]{simon1962}
+Herbert~A. Simon.
+\newblock The architecture of complexity.
+\newblock \emph{Proceedings of the American Philosophical Society},
+  106\penalty0 (6):\penalty0 467--482, 1962.
+
+\bibitem[Hoel et~al.(2013)Hoel, Albantakis, and Tononi]{hoel2013}
+Erik~P. Hoel, Larissa Albantakis, and Giulio Tononi.
+\newblock Quantifying causal emergence shows that macro can beat micro.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 110\penalty0
+  (49):\penalty0 19790--19795, 2013.
+\newblock \doi{10.1073/pnas.1314922110}.
+
+\bibitem[Rosas et~al.(2020)Rosas, Mediano, Jensen, Seth, Barrett,
+  Carhart-Harris, and Bor]{rosas2020}
+Fernando~E. Rosas, Pedro A.~M. Mediano, Henrik~J. Jensen, Anil~K. Seth, Adam~B.
+  Barrett, Robin~L. Carhart-Harris, and Daniel Bor.
+\newblock Reconciling emergences: An information-theoretic approach to identify
+  causal emergence in multivariate data.
+\newblock \emph{PLoS Computational Biology}, 16\penalty0 (12):\penalty0
+  e1008289, 2020.
+\newblock \doi{10.1371/journal.pcbi.1008289}.
+
+\bibitem[Rosas et~al.(2024)]{rosas2024}
+Fernando~E. Rosas et~al.
+\newblock Software in the natural world: A computational approach to
+  hierarchical emergence, 2024.
+\newblock arXiv:2402.09090.
+
+\bibitem[Johnston and Greene(2022)]{johnston2022}
+Nathaniel Johnston and Dave Greene.
+\newblock \emph{Conway's Game of Life: Mathematics and Construction}.
+\newblock Self-published, 2022.
+\newblock URL \url{https://conwaylife.com/book/}.
+
+\bibitem[Niemiec(2010)]{niemiec2010}
+Mark~D. Niemiec.
+\newblock Object synthesis in {Conway's} {Game of Life} and other cellular
+  automata.
+\newblock In Andrew Adamatzky, editor, \emph{Game of Life Cellular Automata},
+  pages 115--134. Springer, 2010.
+\newblock \doi{10.1007/978-1-84996-217-9_8}.
+
+\bibitem[{LifeWiki contributors}(2026{\natexlab{a}})]{wiki_singlechannel}
+{LifeWiki contributors}.
+\newblock Single-channel.
+\newblock LifeWiki, \url{https://conwaylife.com/wiki/Single-channel},
+  2026{\natexlab{a}}.
+\newblock Accessed December 2026.
+
+\bibitem[{LifeWiki contributors}(2026{\natexlab{b}})]{wiki_slowsalvo}
+{LifeWiki contributors}.
+\newblock Slow salvo.
+\newblock LifeWiki, \url{https://conwaylife.com/wiki/Slow_salvo},
+  2026{\natexlab{b}}.
+\newblock Accessed December 2026.
+
+\bibitem[{Life Lexicon}(2026)]{lexicon}
+{Life Lexicon}.
+\newblock Life lexicon, entries ``slow salvo'' and ``single-channel''.
+\newblock \url{https://conwaylife.com/ref/lexicon/lex_s.htm}, 2026.
+\newblock Accessed December 2026.
+
+\bibitem[Greene(2014)]{greene2014}
+Dave Greene.
+\newblock New wrinkles in slow-salvo construction.
+\newblock Blog post,
+  \url{https://b3s23life.blogspot.com/2014/06/new-wrinkles-in-slow-salvo-construction.html},
+  2014.
+
+\bibitem[Adamatzky et~al.(2010)Adamatzky, Mart{\'\i}nez, Zhang, and
+  Wuensche]{adamatzky2010}
+Andrew Adamatzky, Genaro~J. Mart{\'\i}nez, Liang Zhang, and Andrew Wuensche.
+\newblock Operating binary strings using gliders and eaters in
+  reaction-diffusion cellular automaton.
+\newblock \emph{Mathematical and Computer Modelling}, 52\penalty0
+  (1--2):\penalty0 177--190, 2010.
+\newblock \doi{10.1016/j.mcm.2010.02.006}.
+
+\bibitem[{LifeWiki contributors}(2026{\natexlab{c}})]{wiki_lcm}
+{LifeWiki contributors}.
+\newblock {LCM} oscillator.
+\newblock LifeWiki, \url{https://conwaylife.com/wiki/LCM_oscillator},
+  2026{\natexlab{c}}.
+\newblock Accessed December 2026.
+
+\bibitem[Brown et~al.(2023)]{brown2023}
+Nico Brown et~al.
+\newblock {Conway's} {Game of Life} is omniperiodic, 2023.
+\newblock arXiv:2312.02799.
+
+\bibitem[{LifeWiki contributors}(2026{\natexlab{d}})]{wiki_twoglider}
+{LifeWiki contributors}.
+\newblock Two-glider collision.
+\newblock LifeWiki, \url{https://conwaylife.com/wiki/Two-glider_collision},
+  2026{\natexlab{d}}.
+\newblock Includes the 1973 delay/parity classification of Boyer et al.;
+  accessed December 2026.
+
+\bibitem[{LifeWiki contributors}(2026{\natexlab{e}})]{wiki_threeglider}
+{LifeWiki contributors}.
+\newblock Three-glider collision.
+\newblock LifeWiki, \url{https://conwaylife.com/wiki/Three-glider_collision},
+  2026{\natexlab{e}}.
+\newblock Accessed December 2026.
+
+\bibitem[Hanson and Crutchfield(1997)]{hanson1997}
+James~E. Hanson and James~P. Crutchfield.
+\newblock Computational mechanics of cellular automata: An example.
+\newblock \emph{Physica D}, 103:\penalty0 169--189, 1997.
+
+\bibitem[Hordijk et~al.(1998)Hordijk, Crutchfield, and Mitchell]{hordijk1998}
+Wim Hordijk, James~P. Crutchfield, and Melanie Mitchell.
+\newblock Mechanisms of emergent computation in cellular automata.
+\newblock In \emph{Parallel Problem Solving from Nature -- {PPSN V}}, volume
+  1498 of \emph{Lecture Notes in Computer Science}, pages 613--622. Springer,
+  1998.
+
+\bibitem[Hordijk et~al.(2001)Hordijk, Shalizi, and Crutchfield]{hordijk2001}
+Wim Hordijk, Cosma~Rohilla Shalizi, and James~P. Crutchfield.
+\newblock Upper bound on the products of particle interactions in cellular
+  automata.
+\newblock \emph{Physica D}, 154:\penalty0 240--258, 2001.
+\newblock arXiv:nlin/0008038.
+
+\bibitem[Israeli and Goldenfeld(2004)]{israeli2004}
+Navot Israeli and Nigel Goldenfeld.
+\newblock Computational irreducibility and the predictability of complex
+  physical systems.
+\newblock \emph{Physical Review Letters}, 92:\penalty0 074105, 2004.
+\newblock \doi{10.1103/PhysRevLett.92.074105}.
+
+\bibitem[Israeli and Goldenfeld(2006)]{israeli2006}
+Navot Israeli and Nigel Goldenfeld.
+\newblock Coarse-graining of cellular automata, emergence, and the
+  predictability of complex systems.
+\newblock \emph{Physical Review E}, 73:\penalty0 026203, 2006.
+\newblock \doi{10.1103/PhysRevE.73.026203}.
+
+\bibitem[Froyland et~al.(2010)Froyland, Santitissadeekorn, and
+  Monahan]{froyland2010}
+Gary Froyland, Naratip Santitissadeekorn, and Adam Monahan.
+\newblock Transport in time-dependent dynamical systems: Finite-time coherent
+  sets.
+\newblock \emph{Chaos}, 20:\penalty0 043116, 2010.
+
+\bibitem[Pfante et~al.(2014)Pfante, Bertschinger, Olbrich, Ay, and
+  Jost]{pfante2014}
+Oliver Pfante, Nils Bertschinger, Eckehard Olbrich, Nihat Ay, and J{\"u}rgen
+  Jost.
+\newblock Comparison between different methods of level identification.
+\newblock \emph{Advances in Complex Systems}, 17\penalty0 (2):\penalty0
+  1450007, 2014.
+
+\bibitem[Saito(2026)]{saito2026}
+Seiki Saito.
+\newblock Temporal coarse-graining as the origin of macroscopic friction in
+  quantum spin chains via data-driven {Liouvillian} extraction, 2026.
+\newblock arXiv:2605.05604.
+
+\bibitem[Rasmussen et~al.(2001)Rasmussen, Baas, Mayer, Nilsson, and
+  Olesen]{rasmussen2001}
+Steen Rasmussen, Nils~A. Baas, Bernd Mayer, Martin Nilsson, and Michael~W.
+  Olesen.
+\newblock Ansatz for dynamical hierarchies.
+\newblock \emph{Artificial Life}, 7\penalty0 (4):\penalty0 329--353, 2001.
+\newblock \doi{10.1162/106454601317296988}.
+
+\bibitem[Guckenheimer(1975)]{guckenheimer1975}
+John Guckenheimer.
+\newblock Isochrons and phaseless sets.
+\newblock \emph{Journal of Mathematical Biology}, 1\penalty0 (3):\penalty0
+  259--273, 1975.
+\newblock \doi{10.1007/BF01273747}.
+
+\bibitem[Pego and Weinstein(1994)]{pego1994}
+Robert~L. Pego and Michael~I. Weinstein.
+\newblock Asymptotic stability of solitary waves.
+\newblock \emph{Communications in Mathematical Physics}, 164\penalty0
+  (2):\penalty0 305--349, 1994.
+\newblock \doi{10.1007/BF02101705}.
+
+\bibitem[Soffer and Weinstein(1999)]{soffer1999}
+Avy Soffer and Michael~I. Weinstein.
+\newblock Resonances, radiation damping and instability in {Hamiltonian}
+  nonlinear wave equations.
+\newblock \emph{Inventiones Mathematicae}, 136\penalty0 (1):\penalty0 9--74,
+  1999.
+\newblock \doi{10.1007/s002220050303}.
+
+\bibitem[Sandstede(2002)]{sandstede2002}
+Bj{\"o}rn Sandstede.
+\newblock Stability of travelling waves.
+\newblock In Bernold Fiedler, editor, \emph{Handbook of Dynamical Systems},
+  volume~2, pages 983--1055. North-Holland, 2002.
+
+\bibitem[Beyn and Th{\"u}mmler(2004)]{beyn2004}
+Wolf-J{\"u}rgen Beyn and Vera Th{\"u}mmler.
+\newblock Freezing solutions of equivariant evolution equations.
+\newblock \emph{SIAM Journal on Applied Dynamical Systems}, 3\penalty0
+  (2):\penalty0 85--116, 2004.
+\newblock \doi{10.1137/030600515}.
+
+\bibitem[Bu{\v{c}}a et~al.(2021)Bu{\v{c}}a, Klobas, and Prosen]{buca2021}
+Berislav Bu{\v{c}}a, Katja Klobas, and Toma{\v{z}} Prosen.
+\newblock Rule 54: exactly solvable model of nonequilibrium statistical
+  mechanics.
+\newblock \emph{Journal of Statistical Mechanics: Theory and Experiment}, page
+  074001, 2021.
+\newblock \doi{10.1088/1742-5468/ac096b}.
+
+\bibitem[Beer(2014)]{beer2014}
+Randall~D. Beer.
+\newblock The cognitive domain of a glider in the game of life.
+\newblock \emph{Artificial Life}, 20\penalty0 (2):\penalty0 183--206, 2014.
+\newblock \doi{10.1162/ARTL_a_00125}.
+
+\bibitem[Vidunas and Vaicekauskas(2025)]{vidunas2025}
+Raimundas Vidunas and Arnas Vaicekauskas.
+\newblock {Conway's} game {Life} perturbed, 2025.
+\newblock arXiv:2503.19869.
+
+\bibitem[Fredkin and Toffoli(1982)]{fredkin1982}
+Edward Fredkin and Tommaso Toffoli.
+\newblock Conservative logic.
+\newblock \emph{International Journal of Theoretical Physics}, 21\penalty0
+  (3--4):\penalty0 219--253, 1982.
+\newblock \doi{10.1007/BF01857727}.
+
+\bibitem[Lee et~al.(2004)Lee, Adachi, Peper, and Morita]{lee2004}
+Jia Lee, Susumu Adachi, Ferdinand Peper, and Kenichi Morita.
+\newblock Asynchronous game of life.
+\newblock \emph{Physica D}, 194\penalty0 (3--4):\penalty0 369--384, 2004.
+\newblock \doi{10.1016/j.physd.2004.03.007}.
+
+\bibitem[Blok and Bergersen(1999)]{blok1999}
+Hendrik~J. Blok and Birger Bergersen.
+\newblock Synchronous versus asynchronous updating in the ``game of life''.
+\newblock \emph{Physical Review E}, 59\penalty0 (4):\penalty0 3876--3879, 1999.
+\newblock \doi{10.1103/PhysRevE.59.3876}.
+
+\bibitem[Manohar and Martin(1998)]{manohar1998}
+Rajit Manohar and Alain~J. Martin.
+\newblock Slack elasticity in concurrent computing.
+\newblock In \emph{Mathematics of Program Construction ({MPC'98})}, volume 1422
+  of \emph{Lecture Notes in Computer Science}, pages 272--285. Springer, 1998.
+\newblock \doi{10.1007/BFb0054295}.
+
+\bibitem[Kelley(1961)]{kelley1961}
+Jr. Kelley, James~E.
+\newblock Critical-path planning and scheduling: Mathematical basis.
+\newblock \emph{Operations Research}, 9\penalty0 (3):\penalty0 296--320, 1961.
+\newblock \doi{10.1287/opre.9.3.296}.
+
+\end{thebibliography}

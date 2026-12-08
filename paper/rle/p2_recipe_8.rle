@@ -1,0 +1,4 @@
+#N p2_recipe_8
+#C Two gliders make a p2 intermediate; the third consumes it.
+x = 17, y = 17, rule = B3/S23
+o$b2o$2o$$$$$$$$$$14bo$14bobo$10bo3b2o$11bo$9b3o!

@@ -1,0 +1,2 @@
+Isolated pair 0 1 fixed by 4 population 4 cells [[74, 78], [74, 79], [75, 78], [75, 79]]
+Isolated pair 8 9 fixed by 4 population 4 cells [[108, 80], [108, 81], [109, 80], [109, 81]]

@@ -1,0 +1,7 @@
+Protocollo fissato prima del run, senza registrazione esterna.
+Tutte le 45 coppie. Valori medi m = -24,...,-7 e +7,...,+16.
+Tre bracci: (m,m), (m-1,m+1), (m+1,m-1). Altri otto glider fissi.
+Previsione a t=0: successo esattamente quando m negativo, coppia (0,1) o (8,9), e scarti uguali.
+Escludere sovrapposizioni di celle iniziali e stati identici a esperimenti precedenti; segnalare triplette incomplete.
+Endpoint originario: core della ricetta in posizione nota per almeno 91 istanti consecutivi fino a t=240. Verificare anche la regola congelata t54+t57.
+Analisi esplorativa: prima coincidenza dell'intero universo simulato con il riferimento alla stessa generazione; collisione della coppia isolata.

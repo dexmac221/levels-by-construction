@@ -1,0 +1,13 @@
+Protocollo congelato prima delle simulazioni delle ricette perturbate.
+blinker formato a t=6; oscillatore p15 formato a t=11; posizione relativa (0, 14)
+glider 0: celle [[87, 88], [88, 89], [89, 87], [89, 88], [89, 89]]
+glider 1: celle [[87, 92], [88, 92], [88, 94], [89, 92], [89, 93]]
+glider 2: celle [[85, 108], [86, 109], [87, 107], [87, 108], [87, 109]]
+glider 3: celle [[88, 112], [88, 113], [89, 112], [89, 114], [90, 112]]
+glider 4: celle [[90, 106], [91, 105], [91, 106], [92, 105], [92, 107]]
+glider 5: celle [[62, 92], [63, 93], [64, 91], [64, 92], [64, 93]]
+esito = residuo senza glider nella finestra identico al riferimento a t=424
+livello 1 modulo (0, 1): prodotto di 3 celle, periodo 2 (efficace 2), formato a t=6, scadenza D=175
+livello 1 modulo (2, 3, 4): prodotto di 12 celle, periodo 15 (efficace 15), formato a t=11, scadenza D=92
+livello 2 modulo (0, 1, 2, 3, 4, 5) = figli [(0, 1), (2, 3, 4)] + extra (5,): prodotto di 19 celle, periodo 1 (efficace 1), formato a t=334, scadenza D=None [radice]
+casi 4616; successi previsti v1 178, v3 178

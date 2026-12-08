@@ -1,0 +1,7 @@
+#N gosper_10_plus_consumer_E
+#C Three levels: blocks (p1), gun core (p30), consumer E.
+x = 41, y = 72, rule = B3/S23
+o$b2o$2o$$$$$$$$$$$$$$$$$$$$$$$$$$29bo$29bobo$26bo2b2o$27bo$25b3o$$$$$
+$31bobo$31b2o$26b2o4bo$25b2o$22b2o3bo$21bobo$23bo$$$38bobo$38b2o$39bo$
+$$$$$$$$$33b2o$32b2o$19b2o13bo$18bobo$20bo$$$$27b3o$29bo$28bo2b2o$31bo
+bo$31bo!

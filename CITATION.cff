@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the preprint."
+title: "Levels by Construction: Modules, Deadlines and Phase Composition in Glider Syntheses of Conway's Game of Life"
+authors:
+  - family-names: Bailo
+    given-names: Gian Luca
+type: software
+license: MIT

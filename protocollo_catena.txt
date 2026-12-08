@@ -1,0 +1,14 @@
+Protocollo congelato prima delle simulazioni delle ricette perturbate.
+# Parte A: ricetta da 10 glider
+livello 1 modulo (0, 1): prodotto di 4 celle, periodo 1 (efficace 1), formato a t=4, scadenza D=62
+livello 1 modulo (8, 9): prodotto di 4 celle, periodo 1 (efficace 1), formato a t=4, scadenza D=67
+livello 2 modulo (0, 1, 2, 3, 4, 5, 6, 7, 8, 9) = figli [(0, 1), (8, 9)] + extra (2, 3, 4, 5, 6, 7): prodotto di 39 celle, periodo 30 (efficace 1), formato a t=50, scadenza D=None [radice]
+glider delle queen bee: [2, 3, 4, 5, 6, 7]; gruppi che interagiscono fra loro: [[2, 3, 4], [5, 6, 7]]
+# Parte B: ricetta + glider E
+E: celle [[42, 52], [43, 53], [43, 54], [44, 52], [44, 53]]
+finestra di confronto: righe 44..139, colonne 46..114; esito = residuo senza glider identico al riferimento a t=420
+livello 1 modulo (0, 1): prodotto di 4 celle, periodo 1 (efficace 1), formato a t=4, scadenza D=62
+livello 1 modulo (8, 9): prodotto di 4 celle, periodo 1 (efficace 1), formato a t=4, scadenza D=67
+livello 2 modulo (0, 1, 2, 3, 4, 5, 6, 7, 8, 9) = figli [(0, 1), (8, 9)] + extra (2, 3, 4, 5, 6, 7): prodotto di 39 celle, periodo 30 (efficace 30), formato a t=50, scadenza D=110
+livello 3 modulo (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10) = figli [(0, 1, 2, 3, 4, 5, 6, 7, 8, 9)] + extra (10,): prodotto di 48 celle, periodo 2 (efficace 2), formato a t=343, scadenza D=None [radice]
+casi: parte A 218, parte B 265; successi previsti v1 168 + 27, v3 153 + 23

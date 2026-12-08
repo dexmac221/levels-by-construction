@@ -1,0 +1,5 @@
+#N blinker_p15_consumer
+#C Consumer C reads a blinker and a p15 oscillator.
+x = 28, y = 31, rule = B3/S23
+5bo$6bo$4b3o$$$$$$$$$$$$$$$$$$$$$21bo$22bo$bo3bo14b3o$2bo2bobo17b2o$3o
+2b2o18bobo$19bo5bo$18b2o$18bobo!

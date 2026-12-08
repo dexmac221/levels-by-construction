@@ -1,0 +1,149 @@
+Protocollo congelato prima della simulazione delle ricette perturbate.
+MARGINE=2 (congelato dalla ricetta da 10).
+v1: prodotto, fase, scadenza per inserimento.
+v2: + cantiere geometrico; introdotta dopo gli errori sulle classi in VISTE.
+v3: + cantiere esatto; introdotta dopo aver visto TUTTE queste ricette: solo diagnostica, nessuna pretesa fuori campione.
+
+# ricetta 0 (AB0, classi nuove per v1 e v2)
+glider A: celle [[87, 88], [88, 89], [89, 87], [89, 88], [89, 89]]
+glider B: celle [[83, 90], [84, 90], [84, 92], [85, 90], [85, 91]]
+glider C: celle [[99, 69], [99, 70], [99, 71], [100, 71], [101, 70]]
+oggetto p2 di 10 celle formato a t=26; prodotto finale fermo di 27 celle dal t=206; esito = griglia identica al riferimento a t=326
+modulo (0, 1): oggetto di 10 celle a [84, 87], periodo 2 (efficace 2), formato a t=26, scadenza per inserimento D=63
+glider 2: consumatore terminale del modulo (0, 1), prodotto finale di periodo 1
+casi validi 884; successi previsti v1 373, v2 372, v3 372
+
+# ricetta 1 (AB0, classi nuove per v1 e v2)
+glider A: celle [[87, 88], [88, 89], [89, 87], [89, 88], [89, 89]]
+glider B: celle [[83, 90], [84, 90], [84, 92], [85, 90], [85, 91]]
+glider C: celle [[106, 76], [106, 77], [107, 77], [107, 78], [108, 76]]
+oggetto p2 di 10 celle formato a t=26; prodotto finale fermo di 15 celle dal t=52; esito = griglia identica al riferimento a t=172
+modulo (0, 1): oggetto di 10 celle a [84, 87], periodo 2 (efficace 2), formato a t=26, scadenza per inserimento D=48
+glider 2: consumatore terminale del modulo (0, 1), prodotto finale di periodo 1
+casi validi 884; successi previsti v1 366, v2 357, v3 357
+
+# ricetta 2 (AB1, classi nuove per v1 e v2)
+glider A: celle [[87, 88], [88, 89], [89, 87], [89, 88], [89, 89]]
+glider B: celle [[83, 91], [84, 91], [84, 93], [85, 91], [85, 92]]
+glider C: celle [[99, 110], [99, 111], [99, 112], [100, 110], [101, 111]]
+oggetto p2 di 10 celle formato a t=26; prodotto finale fermo di 27 celle dal t=206; esito = griglia identica al riferimento a t=326
+modulo (0, 1): oggetto di 10 celle a [84, 89], periodo 2 (efficace 2), formato a t=26, scadenza per inserimento D=63
+glider 2: consumatore terminale del modulo (0, 1), prodotto finale di periodo 1
+casi validi 884; successi previsti v1 373, v2 372, v3 372
+
+# ricetta 3 (AB1, classi nuove per v1 e v2)
+glider A: celle [[87, 88], [88, 89], [89, 87], [89, 88], [89, 89]]
+glider B: celle [[83, 91], [84, 91], [84, 93], [85, 91], [85, 92]]
+glider C: celle [[106, 104], [106, 105], [107, 103], [107, 104], [108, 105]]
+oggetto p2 di 10 celle formato a t=26; prodotto finale fermo di 15 celle dal t=52; esito = griglia identica al riferimento a t=172
+modulo (0, 1): oggetto di 10 celle a [84, 89], periodo 2 (efficace 2), formato a t=26, scadenza per inserimento D=48
+glider 2: consumatore terminale del modulo (0, 1), prodotto finale di periodo 1
+casi validi 884; successi previsti v1 366, v2 357, v3 357
+
+# ricetta 4 (AB2, classi nuove per v1 e v2)
+glider A: celle [[87, 88], [88, 89], [89, 87], [89, 88], [89, 89]]
+glider B: celle [[83, 92], [84, 91], [85, 91], [85, 92], [85, 93]]
+glider C: celle [[74, 78], [75, 79], [75, 80], [76, 78], [76, 79]]
+oggetto p2 di 12 celle formato a t=16; prodotto finale fermo di 30 celle dal t=277; esito = griglia identica al riferimento a t=397
+modulo (0, 1): oggetto di 12 celle a [87, 87], periodo 2 (efficace 2), formato a t=16, scadenza per inserimento D=35
+glider 2: consumatore terminale del modulo (0, 1), prodotto finale di periodo 1
+casi validi 884; successi previsti v1 362, v2 357, v3 362
+
+# ricetta 5 (AB2, classi nuove per v1 e v2)
+glider A: celle [[87, 88], [88, 89], [89, 87], [89, 88], [89, 89]]
+glider B: celle [[83, 92], [84, 91], [85, 91], [85, 92], [85, 93]]
+glider C: celle [[77, 75], [78, 76], [78, 77], [79, 75], [79, 76]]
+oggetto p2 di 12 celle formato a t=16; prodotto finale fermo di 6 celle dal t=67; esito = griglia identica al riferimento a t=187
+modulo (0, 1): oggetto di 12 celle a [87, 87], periodo 2 (efficace 2), formato a t=16, scadenza per inserimento D=35
+glider 2: consumatore terminale del modulo (0, 1), prodotto finale di periodo 1
+casi validi 873; successi previsti v1 362, v2 357, v3 362
+
+# ricetta 6 (AB3, classi nuove per v1 e v2)
+glider A: celle [[87, 88], [88, 89], [89, 87], [89, 88], [89, 89]]
+glider B: celle [[85, 92], [85, 94], [86, 92], [86, 93], [87, 93]]
+glider C: celle [[74, 77], [75, 78], [75, 79], [76, 77], [76, 78]]
+oggetto p2 di 12 celle formato a t=14; prodotto finale fermo di 30 celle dal t=277; esito = griglia identica al riferimento a t=397
+modulo (0, 1): oggetto di 12 celle a [87, 86], periodo 2 (efficace 2), formato a t=14, scadenza per inserimento D=35
+glider 2: consumatore terminale del modulo (0, 1), prodotto finale di periodo 1
+casi validi 879; successi previsti v1 365, v2 362, v3 365
+
+# ricetta 7 (AB3, classi nuove per v1 e v2)
+glider A: celle [[87, 88], [88, 89], [89, 87], [89, 88], [89, 89]]
+glider B: celle [[85, 92], [85, 94], [86, 92], [86, 93], [87, 93]]
+glider C: celle [[77, 74], [78, 75], [78, 76], [79, 74], [79, 75]]
+oggetto p2 di 12 celle formato a t=14; prodotto finale fermo di 6 celle dal t=67; esito = griglia identica al riferimento a t=187
+modulo (0, 1): oggetto di 12 celle a [87, 86], periodo 2 (efficace 2), formato a t=14, scadenza per inserimento D=35
+glider 2: consumatore terminale del modulo (0, 1), prodotto finale di periodo 1
+casi validi 879; successi previsti v1 365, v2 362, v3 365
+
+# ricetta 8 (AB4, classi viste prima della v2)
+glider A: celle [[87, 88], [88, 89], [89, 87], [89, 88], [89, 89]]
+glider B: celle [[85, 92], [86, 92], [86, 94], [87, 92], [87, 93]]
+glider C: celle [[73, 78], [74, 79], [74, 80], [75, 78], [75, 79]]
+oggetto p2 di 3 celle formato a t=27; prodotto finale fermo di 8 celle dal t=64; esito = griglia identica al riferimento a t=184
+modulo (0, 1): oggetto di 3 celle a [93, 91], periodo 2 (efficace 2), formato a t=27, scadenza per inserimento D=60
+glider 2: consumatore terminale del modulo (0, 1), prodotto finale di periodo 1
+casi validi 884; successi previsti v1 371, v2 341, v3 350
+
+# ricetta 9 (AB4, classi viste prima della v2)
+glider A: celle [[87, 88], [88, 89], [89, 87], [89, 88], [89, 89]]
+glider B: celle [[85, 92], [86, 92], [86, 94], [87, 92], [87, 93]]
+glider C: celle [[74, 78], [75, 79], [76, 77], [76, 78], [76, 79]]
+oggetto p2 di 3 celle formato a t=27; prodotto finale fermo di 7 celle dal t=59; esito = griglia identica al riferimento a t=179
+modulo (0, 1): oggetto di 3 celle a [93, 91], periodo 2 (efficace 2), formato a t=27, scadenza per inserimento D=54
+glider 2: consumatore terminale del modulo (0, 1), prodotto finale di periodo 1
+casi validi 879; successi previsti v1 368, v2 341, v3 350
+
+# ricetta 10 (AB5, classi nuove per v1 e v2)
+glider A: celle [[87, 88], [88, 89], [89, 87], [89, 88], [89, 89]]
+glider B: celle [[85, 93], [86, 92], [87, 92], [87, 93], [87, 94]]
+glider C: celle [[58, 117], [59, 115], [59, 116], [60, 116], [60, 117]]
+oggetto p2 di 18 celle formato a t=70; prodotto finale fermo di 32 celle dal t=166; esito = griglia identica al riferimento a t=286
+modulo (0, 1): oggetto di 18 celle a [80, 80], periodo 2 (efficace 2), formato a t=70, scadenza per inserimento D=88
+glider 2: consumatore terminale del modulo (0, 1), prodotto finale di periodo 1
+casi validi 884; successi previsti v1 362, v2 357, v3 357
+
+# ricetta 11 (AB5, classi nuove per v1 e v2)
+glider A: celle [[87, 88], [88, 89], [89, 87], [89, 88], [89, 89]]
+glider B: celle [[85, 93], [86, 92], [87, 92], [87, 93], [87, 94]]
+glider C: celle [[60, 118], [61, 117], [62, 117], [62, 118], [62, 119]]
+oggetto p2 di 18 celle formato a t=70; prodotto finale fermo di 28 celle dal t=142; esito = griglia identica al riferimento a t=262
+modulo (0, 1): oggetto di 18 celle a [80, 80], periodo 2 (efficace 2), formato a t=70, scadenza per inserimento D=98
+glider 2: consumatore terminale del modulo (0, 1), prodotto finale di periodo 1
+casi validi 884; successi previsti v1 369, v2 366, v3 368
+
+# ricetta 12 (AB6, classi viste prima della v2)
+glider A: celle [[87, 88], [88, 89], [89, 87], [89, 88], [89, 89]]
+glider B: celle [[87, 92], [88, 92], [88, 94], [89, 92], [89, 93]]
+glider C: celle [[74, 85], [75, 86], [76, 84], [76, 85], [76, 86]]
+oggetto p2 di 3 celle formato a t=6; prodotto finale fermo di 8 celle dal t=43; esito = griglia identica al riferimento a t=163
+modulo (0, 1): oggetto di 3 celle a [89, 92], periodo 2 (efficace 2), formato a t=6, scadenza per inserimento D=39
+glider 2: consumatore terminale del modulo (0, 1), prodotto finale di periodo 1
+casi validi 884; successi previsti v1 371, v2 368, v3 369
+
+# ricetta 13 (AB6, classi viste prima della v2)
+glider A: celle [[87, 88], [88, 89], [89, 87], [89, 88], [89, 89]]
+glider B: celle [[87, 92], [88, 92], [88, 94], [89, 92], [89, 93]]
+glider C: celle [[75, 83], [76, 84], [76, 85], [77, 83], [77, 84]]
+oggetto p2 di 3 celle formato a t=6; prodotto finale fermo di 7 celle dal t=40; esito = griglia identica al riferimento a t=160
+modulo (0, 1): oggetto di 3 celle a [89, 92], periodo 2 (efficace 2), formato a t=6, scadenza per inserimento D=35
+glider 2: consumatore terminale del modulo (0, 1), prodotto finale di periodo 1
+casi validi 884; successi previsti v1 369, v2 366, v3 366
+
+# ricetta 14 (AB7, classi nuove per v1 e v2)
+glider A: celle [[87, 88], [88, 89], [89, 87], [89, 88], [89, 89]]
+glider B: celle [[87, 93], [88, 92], [89, 92], [89, 93], [89, 94]]
+glider C: celle [[70, 102], [71, 101], [72, 101], [72, 102], [72, 103]]
+oggetto p2 di 18 celle formato a t=22; prodotto finale fermo di 28 celle dal t=125; esito = griglia identica al riferimento a t=245
+modulo (0, 1): oggetto di 18 celle a [86, 84], periodo 2 (efficace 2), formato a t=22, scadenza per inserimento D=48
+glider 2: consumatore terminale del modulo (0, 1), prodotto finale di periodo 1
+casi validi 884; successi previsti v1 368, v2 367, v3 368
+
+# ricetta 15 (AB7, classi nuove per v1 e v2)
+glider A: celle [[87, 88], [88, 89], [89, 87], [89, 88], [89, 89]]
+glider B: celle [[87, 93], [88, 92], [89, 92], [89, 93], [89, 94]]
+glider C: celle [[72, 104], [73, 103], [74, 103], [74, 104], [74, 105]]
+oggetto p2 di 18 celle formato a t=22; prodotto finale fermo di 8 celle dal t=127; esito = griglia identica al riferimento a t=247
+modulo (0, 1): oggetto di 18 celle a [86, 84], periodo 2 (efficace 2), formato a t=22, scadenza per inserimento D=35
+glider 2: consumatore terminale del modulo (0, 1), prodotto finale di periodo 1
+casi validi 884; successi previsti v1 341, v2 341, v3 341

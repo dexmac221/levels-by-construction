@@ -1,0 +1,10 @@
+pair01,pair89,onset,same_full_state_at_4
+gliders,gliders,74,1
+gliders,block,74,1
+gliders,absent,-1,0
+block,gliders,74,1
+block,block,74,1
+block,absent,-1,0
+absent,gliders,-1,0
+absent,block,-1,0
+absent,absent,-1,0
