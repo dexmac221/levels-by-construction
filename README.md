@@ -1,8 +1,10 @@
 # Levels by Construction
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25080519.svg)](https://doi.org/10.5281/zenodo.25080519)
+
 Code, data, patterns and an interactive explorer for the preprint
 *Levels by Construction: Modules, Deadlines and Phase Composition in Glider Syntheses of Conway's Game of
-Life* by Gian Luca Bailo ([`paper/main.pdf`](paper/main.pdf)).
+Life* by Gian Luca Bailo ([`paper/main.pdf`](paper/main.pdf); Zenodo, doi:[10.5281/zenodo.25080519](https://doi.org/10.5281/zenodo.25080519)).
 
 In a glider synthesis, some subsets of gliders first build a persistent object, such as a block or an
 oscillator. Once built, a still life keeps no record of when it was built. Its builders can therefore
@@ -152,18 +154,22 @@ CC BY 4.0. The MIT grant for the code in this repository is an additional permis
 
 The 10- and 8-glider syntheses of the Gosper gun come from public pattern collections and are credited
 in the paper. The first is Fig. 5.4 of Johnston & Greene, *Conway's Game of Life: Mathematics and
-Construction* (2022).
+Construction* (2022). The second is `gosperglidergun_synth.rle` from the
+[copy.sh pattern collection](https://copy.sh/life/examples/gosperglidergun_synth.rle).
 
 ## Citation
 
-Please cite the preprint. The DOI will be given on its Zenodo record.
+Please cite the preprint: doi:[10.5281/zenodo.25080519](https://doi.org/10.5281/zenodo.25080519).
 
     @misc{bailo2026levels,
-      author = {Bailo, Gian Luca},
-      title  = {Levels by Construction: Modules, Deadlines and Phase Composition
-                in Glider Syntheses of Conway's Game of Life},
-      year   = {2026},
-      note   = {Preprint, Zenodo}
+      author    = {Bailo, Gian Luca},
+      title     = {Levels by Construction: Modules, Deadlines and Phase Composition
+                   in Glider Syntheses of Conway's Game of Life},
+      year      = {2026},
+      publisher = {Zenodo},
+      doi       = {10.5281/zenodo.25080519},
+      url       = {https://doi.org/10.5281/zenodo.25080519},
+      note      = {Preprint}
     }
 
 ## AI assistance

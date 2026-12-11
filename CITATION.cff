@@ -6,3 +6,16 @@ authors:
     given-names: Gian Luca
 type: software
 license: MIT
+repository-code: "https://github.com/dexmac221/levels-by-construction"
+preferred-citation:
+  type: article
+  status: preprint
+  title: "Levels by Construction: Modules, Deadlines and Phase Composition in Glider Syntheses of Conway's Game of Life"
+  authors:
+    - family-names: Bailo
+      given-names: Gian Luca
+  year: 2026
+  publisher:
+    name: Zenodo
+  doi: "10.5281/zenodo.25080519"
+  url: "https://doi.org/10.5281/zenodo.25080519"
